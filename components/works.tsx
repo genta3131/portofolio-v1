@@ -1,95 +1,49 @@
-const works = [
-  {
-    kind: "Case Study",
-    title: "SimRisk: Sistem Manajemen Risiko",
-    description:
-      "Platform manajemen risiko skala enterprise untuk Universitas Negeri Jakarta: identifikasi, penilaian, dan pemantauan risiko unit kerja. Monolitik Laravel 12 dengan React + Inertia.",
-    stack: [
-      "Laravel 12",
-      "PHP 8.2",
-      "MySQL",
-      "Inertia.js",
-      "Spatie RBAC",
-    ],
-    stats: [
-      { label: "RBAC Roles", value: "4" },
-      { label: "Migrations", value: "22" },
-    ],
-    cta: "Kunjungi repo",
-    href: "https://github.com/genta3131",
-  },
-  {
-    kind: "Prototype · UI/UX",
-    title: "Platform Relawan & Event",
-    description:
-      "Desain prototipe platform untuk pengelolaan relawan dan event: pendaftaran penugasan, kehadiran, dan koordinasi jadwal antarunit.",
-    stack: ["Figma", "UI/UX", "Design System"],
-    cta: "Lihat prototype",
-    href: "#kontak",
-  },
-];
+import { email } from "./site-footer";
+
+function RiskMatrix() {
+  const colors = ["#acddc6", "#acddc6", "#79c8a6", "#79c8a6", "#ead784",
+    "#ead784", "#efac75", "#e78764", "#d7644f"];
+
+  return (
+    <div className="matrix" aria-hidden="true">
+      <div><strong>Matriks risiko</strong><span>Ilustrasi</span></div>
+      <div className="cells">
+        {Array.from({ length: 25 }, (_, i) => (
+          <span key={i} style={{ backgroundColor: colors[4 + i % 5 - Math.floor(i / 5)] }}>
+            {i === 8 && "●"}
+          </span>
+        ))}
+      </div>
+      <div><span>Kemungkinan ↑</span><span>Dampak →</span></div>
+    </div>
+  );
+}
 
 export function Works() {
   return (
-    <section id="karya" className="mx-auto max-w-[100rem] px-6 py-16">
-      <div className="flex items-center gap-3">
-        <span className="rounded-lg border border-accent-emerald/20 bg-accent-emerald/10 p-2">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-accent-emerald">
-            <path d="m8 7-5 5 5 5 8-10 8 5-5 5-3-3" />
-          </svg>
-        </span>
-        <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Proyek
-        </h2>
-      </div>
-
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
-        {works.map((w, i) => (
-          <article
-            key={w.title}
-            className={`flex flex-col rounded-card border border-border bg-card p-8 hover:border-accent-emerald/50 ${
-              i === 0 ? "border-2 border-accent-emerald/20 md:col-span-2" : ""
-            }`}
-          >
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              {w.kind}
-            </span>
-            <h3 className="mt-4 text-xl font-bold text-foreground md:text-2xl">
-              {w.title}
-            </h3>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              {w.description}
-            </p>
-            {"stats" in w && w.stats && (
-              <div className="mt-6 flex gap-8 border-y border-border py-4">
-                {w.stats.map((s) => (
-                  <div key={s.label}>
-                    <p className="font-mono text-2xl font-bold text-accent-emerald">
-                      {s.value}
-                    </p>
-                    <p className="text-xs text-muted-foreground">{s.label}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {w.stack.map((t) => (
-                <li
-                  key={t}
-                  className="rounded-pill border border-border px-3 py-1 font-mono text-xs text-foreground"
-                >
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={w.href}
-              className="mt-auto inline-block w-fit pt-8 text-sm font-medium text-accent-emerald hover:underline"
-            >
-              {w.cta} ↗
-            </a>
-          </article>
-        ))}
+    <section id="karya" className="projects block-space">
+      <div className="wrap">
+        <p className="label">01 / Proyek</p>
+        <h2>Proyek pilihan</h2>
+        <article className="featured">
+          <div>
+            <p className="label">Backend / PUSTIKOM UNJ</p>
+            <h3>SimRisk</h3>
+            <p>Setiap unit kerja perlu mencatat, menilai, dan memantau risiko.
+              Saya merancang skema MySQL dan mengatur akses berdasarkan peran
+              dengan Spatie di Laravel 12.</p>
+            <strong>4 peran pengguna · 22 migrasi basis data</strong>
+          </div>
+          <RiskMatrix />
+          <a href={`mailto:${email}?subject=Diskusi%20SimRisk`}>Tanya tentang SimRisk ↗</a>
+        </article>
+        <article className="other">
+          <div>
+            <h3>Platform relawan dan acara</h3>
+            <p>Prototipe Figma untuk pendaftaran, pembagian tugas, dan presensi relawan.</p>
+          </div>
+          <a href={`mailto:${email}?subject=Permintaan%20akses%20prototipe%20relawan`}>Minta akses prototipe ↗</a>
+        </article>
       </div>
     </section>
   );

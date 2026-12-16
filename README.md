@@ -1,32 +1,9 @@
-# porto-v2
+# Portofolio Genta Abdi Fathir
 
-Portofolio pribadi Genta Abdi Fathir (Backend Developer). Single-page, bahasa Indonesia.
+Halaman profil Backend Developer berbahasa Indonesia dengan Next.js App Router, React dan Tailwind CSS.
 
-## Stack
+Jalankan `npm ci` lalu `npm run dev`. Periksa dengan `npm run lint` dan `npm run build`.
 
-- Next.js 16 (App Router) + React 19
-- Tailwind CSS 4
-- Tanpa dep UI/animasi eksternal; konten hardcoded di `components/`
+Konten ada di `components/`. Navigasi menggunakan #beranda, #karya, #pengalaman, #keahlian dan #kontak. Tautan lama #tentang tetap mengarah ke profil.
 
-## Menjalankan
-
-```bash
-npm run dev
-```
-
-Build produksi: `npm run build` lalu `npm run start`.
-
-## Struktur
-
-```
-app/             layout, page, tokens (globals.css)
-components/      section: site-header, dock, hero, about-intro,
-                 works, experience, skills, site-footer
-                 motion.tsx (Reveal/ProgressBar), use-active-section.ts
-docs/DESIGN.md   refensi desain situs lain (BUIKAN tema proyek ini)
-public/          favicon, genta.webp, og.png, CV PDF
-```
-
-## Navigasi
-
-Anchor `#beranda` `#karya` `#pengalaman` `#keahlian` `#kontak` + scroll-spy (`useActiveSection`). Dock pill hanya tampil di mobile.
+Matriks risiko merupakan ilustrasi. Tautan proyek membuka email dengan subjek berbeda sampai tautan langsung tersedia. Foto dan CV ada di `public/`.

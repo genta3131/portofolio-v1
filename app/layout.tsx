@@ -40,8 +40,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${geistSans.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            const theme = localStorage.getItem("portfolio-theme");
+            if (theme === "light" || theme === "system") {
+              document.documentElement.dataset.theme = theme;
+            }
+          } catch {}
+        ` }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <a
           href="#konten"

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,16 +7,11 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://gentaabdi-portofolio.vercel.app"),
   title: "Genta Abdi Fathir — Backend Developer",
   description:
-    "Portfolio Genta Abdi Fathir: backend developer Laravel/PHP, pembangun SimRisk (sistem manajemen risiko enterprise). Jakarta, Indonesia.",
+    "Portofolio Genta Abdi Fathir, Backend Developer Laravel dan PHP di Jakarta. Lihat SimRisk, sistem manajemen risiko untuk Universitas Negeri Jakarta.",
   openGraph: {
     type: "profile",
     title: "Genta Abdi Fathir — Backend Developer",
@@ -38,19 +33,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080b10",
+  themeColor: "#091412",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <a
           href="#konten"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:m-3 focus:rounded-pill focus:bg-accent-emerald focus:px-4 focus:py-2 focus:text-sm focus:text-dark"
+          className="skip"
         >
           Langsung ke konten
         </a>

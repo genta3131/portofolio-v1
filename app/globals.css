@@ -178,9 +178,9 @@ footer .actions { gap: 2rem; }
     bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
     inset-inline: 0;
     margin-inline: auto;
-    width: min(26rem, 96%);
+    width: min(30rem, 96%);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 0;
     padding: .3rem;
     background: var(--card);
@@ -345,3 +345,35 @@ footer .signature {
 .study figure { max-width: 44rem; margin: 2rem auto 0; text-align: center; color: var(--muted); font-size: .9rem; }
 .study figure a { display: block; cursor: zoom-in; }
 .study img { border-radius: .7rem; }
+
+#pendidikan { padding-block: 2rem; }
+.degree {
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 1.4rem;
+  background: var(--card);
+}
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--mint);
+  font-weight: 750;
+}
+.degree h3 { font-size: 1.45rem; }
+.degree p { margin-top: .5rem; color: var(--muted); }
+.period { color: var(--mint); font-variant-numeric: tabular-nums; }
+@media (width < 48rem) {
+  .degree { grid-template-columns: auto 1fr; gap: 1rem; }
+  .degree div { grid-column: 1 / -1; }
+  .period { grid-area: 1 / 2; justify-self: end; }
+  .monogram { width: 3rem; font-size: .9rem; }
+}

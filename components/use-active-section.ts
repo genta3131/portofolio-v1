@@ -7,7 +7,8 @@ export function useActiveSection(ids: string[]) {
 
   useEffect(() => {
     const compute = () => {
-      const mid = window.innerHeight * 0.45;
+      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      const mid = Math.min(window.innerHeight * 0.45, inset + 120);
       let current = ids[0] ?? "";
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -18,7 +19,6 @@ export function useActiveSection(ids: string[]) {
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
         const target = window.location.hash.slice(1);
         const top = document.getElementById(target)?.getBoundingClientRect().top;
-        const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
         current = ids.includes(target) && top !== undefined && top >= inset - 2
           ? target
           : ids[ids.length - 1] ?? current;

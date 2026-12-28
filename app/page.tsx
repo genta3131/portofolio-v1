@@ -1,3 +1,4 @@
+import { Education } from "@/components/education";
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
 import { Works } from "@/components/works";
@@ -13,6 +14,7 @@ export default function Home() {
         <Hero />
         <Works />
         <Experience />
+        <Education />
         <Skills />
       </main>
       <SiteFooter />

@@ -12,7 +12,7 @@ const groups = [
 export function Skills() {
   return (
     <section id="keahlian" className="wrap block-space">
-      <h2 className="label">03 / Keahlian</h2>
+      <h2 className="label">04 / Keahlian</h2>
       <dl>
         {groups.map(({ title, icons, note }) => (
           <div key={title}>

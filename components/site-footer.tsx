@@ -5,7 +5,7 @@ export function SiteFooter() {
     <footer id="kontak" className="block-space">
       <div className="wrap">
         <div>
-          <p className="label">04 / Kontak</p>
+          <p className="label">05 / Kontak</p>
           <h2>Mari berdiskusi.</h2>
           <a href={`mailto:${email}`}>{email}</a>
         </div>

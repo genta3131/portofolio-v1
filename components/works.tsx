@@ -1,31 +1,13 @@
+import { RiskDemo } from "./risk-demo";
 import Image from "next/image";
 import riskMap from "../public/simrisk.png";
 import { email } from "./site-footer";
-
-function RiskMatrix() {
-  const colors = ["#acddc6", "#acddc6", "#79c8a6", "#79c8a6", "#ead784",
-    "#ead784", "#efac75", "#e78764", "#d7644f"];
-
-  return (
-    <div className="matrix" aria-hidden="true">
-      <div><strong>Matriks risiko</strong><span>Ilustrasi</span></div>
-      <div className="cells">
-        {Array.from({ length: 25 }, (_, i) => (
-          <span key={i} style={{ backgroundColor: colors[4 + i % 5 - Math.floor(i / 5)] }}>
-            {i === 8 && "●"}
-          </span>
-        ))}
-      </div>
-      <div><span>Dampak ↑</span><span>Kemungkinan →</span></div>
-    </div>
-  );
-}
 
 export function Works() {
   return (
     <section id="karya" className="projects block-space">
       <div className="wrap">
-        <p className="label">01 / Proyek</p>
+        <p className="label">02 / Proyek</p>
         <h2>Proyek pilihan</h2>
         <article className="featured">
           <div>
@@ -36,7 +18,7 @@ export function Works() {
               bisa mengajukan, menyetujui, atau menolak mitigasi.</p>
             <strong>Laravel 12 · MySQL · Eloquent ORM</strong>
           </div>
-          <RiskMatrix />
+          <RiskDemo />
           <div className="actions">
             <a href="https://github.com/axelsavero/simrisk">Kode di GitHub ↗</a>
             <a href={`mailto:${email}?subject=Diskusi%20SimRisk`}>Tanya tentang SimRisk ↗</a>

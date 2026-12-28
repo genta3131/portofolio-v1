@@ -10,14 +10,18 @@ export function useActiveSection(ids: string[]) {
       const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
       const mid = Math.min(window.innerHeight * 0.45, inset + 120);
       let current = ids[0] ?? "";
+      const target = window.location.hash.slice(1);
+      let previousTop = -Infinity;
       for (const id of ids) {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= mid) current = id;
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= mid && (top !== previousTop || id === target)) current = id;
+        previousTop = top;
       }
 
       // Short sections can share the same scroll position at the end of the page.
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-        const target = window.location.hash.slice(1);
         const top = document.getElementById(target)?.getBoundingClientRect().top;
         current = ids.includes(target) && top !== undefined && top >= inset - 2
           ? target

@@ -6,8 +6,8 @@ const history = [
 
 export function Experience() {
   return (
-    <section id="pengalaman" className="wrap block-space">
-      <p className="label">02 / Riwayat</p>
+    <section id="pengalaman" className="panel">
+      <p className="label">03 / Riwayat</p>
       <h2>Pengalaman</h2>
       <ul>
         {history.map(([period, title, org, note]) => (

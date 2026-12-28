@@ -8,7 +8,7 @@ function syncThemeColor() {
     ?.setAttribute("content", light ? "#fafcf9" : "#091412");
 }
 
-function toggleTheme() {
+function applyTheme() {
   const root = document.documentElement;
   const next = root.dataset.theme === "light" ? "dark" : "light";
   root.dataset.theme = next;
@@ -18,6 +18,22 @@ function toggleTheme() {
   } catch {
     // Tema tetap berlaku di halaman ini jika penyimpanan diblokir.
   }
+}
+
+function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    applyTheme();
+    return;
+  }
+  const rect = event.currentTarget.getBoundingClientRect();
+  const origin = `${rect.left + rect.width / 2}px ${rect.top + rect.height / 2}px`;
+  const transition = document.startViewTransition(applyTheme);
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0 at ${origin})`, `circle(150% at ${origin})`] },
+      { duration: 530, easing: "ease-out", pseudoElement: "::view-transition-new(root)" },
+    );
+  }).catch(() => { /* Peralihan sebelumnya terhenti jika tema diganti lagi. */ });
 }
 
 export function ThemePicker() {

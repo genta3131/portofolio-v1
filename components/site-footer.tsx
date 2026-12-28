@@ -14,6 +14,10 @@ export function SiteFooter() {
           <a href="https://github.com/genta3131">GitHub ↗</a>
         </div>
       </div>
+      <div className="wrap signature">
+        <span className="logo">genta<span>.</span></span>
+        <a href="#beranda">Kembali ke atas ↑</a>
+      </div>
     </footer>
   );
 }

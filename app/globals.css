@@ -12,9 +12,6 @@
   scroll-padding-top: var(--bar);
   color-scheme: dark;
 }
-@media (prefers-color-scheme: light) {
-  :root[data-theme="system"] { color-scheme: light; }
-}
 :root[data-theme="light"] { color-scheme: light; }
 
 body {
@@ -26,7 +23,7 @@ body {
 .block-space { padding-block: clamp(3.5rem, 6vw, 6rem); }
 .skip { position: absolute; top: -10rem; z-index: 20; background: var(--ink); padding: 1rem; }
 .skip:focus { top: 0; }
-a:focus-visible, select:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 .button:focus-visible { outline-color: var(--text); }
 a:hover { text-decoration: underline; text-underline-offset: .3em; }
 header { position: sticky; top: 0; z-index: 10; background: var(--ink); }
@@ -37,26 +34,33 @@ header { position: sticky; top: 0; z-index: 10; background: var(--ink); }
 }
 .bar { height: var(--bar); border-bottom: 1px solid var(--rule); }
 .theme-picker {
-  position: relative;
-  color: var(--text);
-}
-.theme-picker svg {
-  position: absolute;
-  top: 50%;
-  left: .75rem;
-  transform: translateY(-50%);
-  color: var(--mint);
-  pointer-events: none;
-}
-.theme-picker select {
-  cursor: pointer;
-  border: 1px solid var(--rule);
-  border-radius: 2rem;
-  background: var(--card);
-  padding: 0 .45rem 0 2.1rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
   height: 44px;
-  font-size: .9rem;
-  font-weight: 550;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--mint);
+  cursor: pointer;
+}
+.theme-picker:hover { border-color: var(--mint); }
+.theme-picker svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.moon, :root[data-theme="light"] .sun { display: none; }
+:root[data-theme="light"] .moon { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .theme-picker svg { animation: switch-icon .25s ease-out; }
+}
+@keyframes switch-icon {
+  from { transform: rotate(-40deg) scale(.65); opacity: 0; }
 }
 @media (scripting: none) {
   .theme-picker { display: none; }
@@ -230,9 +234,114 @@ footer .actions { gap: 2rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  body, header, footer, .projects, .featured, .matrix, nav, .theme-picker select {
+  body, header, footer, .projects, .featured, .matrix, nav, .theme-picker {
     transition: background-color .18s, color .18s, border-color .18s;
   }
   .button { transition: background-color .18s, color .18s, filter .2s, transform .2s; }
   .button:hover { transform: translateY(-2px); }
 }
+
+.study { grid-column: 1 / -1; width: 100%; border-top: 1px solid var(--rule); }
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.2rem;
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 650;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--mint); font-size: 1.6rem; line-height: 1; }
+details[open] summary::after { content: "−"; }
+summary:hover { color: var(--mint); }
+.steps, dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.steps { margin-block: 1.75rem .5rem; color: var(--muted); line-height: 1.65; }
+h4 { font-weight: 650; margin-bottom: .7rem; color: var(--mint); }
+#pengalaman li {
+  position: relative;
+  margin-left: .4rem;
+  padding-left: 2rem;
+  border: none;
+  border-left: 1px solid var(--rule);
+  align-items: start;
+}
+#pengalaman li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: calc(2rem + 6px);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 5px var(--ink);
+}
+#pengalaman li p { margin-top: .7rem; max-width: 56ch; line-height: 1.65; }
+#pengalaman li span:first-child { color: var(--mint); font-variant-numeric: tabular-nums; }
+#keahlian { padding-top: 2rem; }
+dl > div { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+.tools { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin-block: 1.25rem; }
+.tools span { display: inline-flex; align-items: center; gap: .45rem; color: var(--text); font-size: .9rem; }
+.tools svg { color: var(--mint); }
+footer { background: radial-gradient(ellipse at 85% 100%, #20bf851c, transparent 65%), var(--surface); }
+footer .signature {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  flex-direction: row;
+  align-items: center;
+  font-size: .9rem;
+}
+.signature .logo { color: var(--text); font-size: 1.25rem; }
+@media (width < 48rem) {
+  .steps, dl { grid-template-columns: 1fr; gap: 1.5rem; }
+  #pengalaman li { padding-left: 1.4rem; }
+  #pengalaman li::before { top: calc(1.5rem + 5px); }
+  #pengalaman li span:last-child { grid-row: 2; font-size: .9rem; }
+  .tools { margin-block: 1rem; }
+}
+@keyframes enter {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .status, #tentang > *, .portrait, details[open] .steps { animation: enter .55s ease-out backwards; }
+  .role { animation-delay: .07s; }
+  .intro, .portrait { animation-delay: .14s; }
+  .hero .actions { animation-delay: .21s; }
+  nav a, .role, .intro, .status, .label, h2, h3, dt, dd, li, article p, .tools span, .signature {
+    transition: background-color .22s, color .22s, border-color .22s;
+  }
+  nav svg, .tools svg, .cells span { transition: transform .2s; }
+  nav a[aria-current] svg, .tools span:hover svg { transform: translateY(-2px); }
+  .cells span:hover { transform: scale(1.1); }
+  .featured:hover { border-color: var(--mint); }
+  .button:active { transform: scale(.96); }
+  @supports (animation-timeline: view()) {
+    .featured, .other, #pengalaman li, dl > div {
+      animation: enter linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@media (width >= 48rem) {
+  nav a { position: relative; }
+  nav a:hover { text-decoration: none; color: var(--mint); }
+  nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 .4rem;
+    height: 2px;
+    background: var(--mint);
+    transform: scaleX(0);
+  }
+  nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
+  @media (prefers-reduced-motion: no-preference) {
+    nav a::after { transition: transform .22s; }
+  }
+}
+.study figure { max-width: 44rem; margin: 2rem auto 0; text-align: center; color: var(--muted); font-size: .9rem; }
+.study figure a { display: block; cursor: zoom-in; }
+.study img { border-radius: .7rem; }

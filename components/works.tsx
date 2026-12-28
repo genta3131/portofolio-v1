@@ -1,3 +1,5 @@
+import Image from "next/image";
+import riskMap from "../public/simrisk.png";
 import { email } from "./site-footer";
 
 function RiskMatrix() {
@@ -14,7 +16,7 @@ function RiskMatrix() {
           </span>
         ))}
       </div>
-      <div><span>Kemungkinan ↑</span><span>Dampak →</span></div>
+      <div><span>Dampak ↑</span><span>Kemungkinan →</span></div>
     </div>
   );
 }
@@ -29,13 +31,42 @@ export function Works() {
           <div>
             <p className="label">Backend / PUSTIKOM UNJ</p>
             <h3>SimRisk</h3>
-            <p>Setiap unit kerja perlu mencatat, menilai, dan memantau risiko.
-              Saya merancang skema MySQL dan mengatur akses berdasarkan peran
-              dengan Spatie di Laravel 12.</p>
-            <strong>4 peran pengguna · 22 migrasi basis data</strong>
+            <p>Unit kerja di UNJ perlu melacak risiko dari pencatatan hingga mitigasi.
+              Saya mengembangkan relasi data risiko dan aturan yang menentukan siapa yang
+              bisa mengajukan, menyetujui, atau menolak mitigasi.</p>
+            <strong>Laravel 12 · MySQL · Eloquent ORM</strong>
           </div>
           <RiskMatrix />
-          <a href={`mailto:${email}?subject=Diskusi%20SimRisk`}>Tanya tentang SimRisk ↗</a>
+          <div className="actions">
+            <a href="https://github.com/axelsavero/simrisk">Kode di GitHub ↗</a>
+            <a href={`mailto:${email}?subject=Diskusi%20SimRisk`}>Tanya tentang SimRisk ↗</a>
+          </div>
+          <details className="study">
+            <summary>Studi kasus teknis SimRisk</summary>
+            <div className="steps">
+              <div>
+                <h4>01 / Skema data</h4>
+                <p>Saya membuat migrasi Laravel untuk menyimpan data risiko di MySQL. Dengan relasi <code>hasMany</code> di Eloquent, satu risiko bisa memiliki beberapa penyebab, dampak, dan tindakan penanganan.</p>
+                <a href="https://github.com/axelsavero/simrisk/commit/e32847fdcc148ff4d229100a062559e10f59a8e1">Lihat migrasi dan model ↗</a>
+              </div>
+              <div>
+                <h4>02 / Persetujuan mitigasi</h4>
+                <p>Saya memeriksa peran dan unit kerja pengguna untuk menentukan siapa yang boleh mengajukan, menyetujui, atau menolak mitigasi. Pengguna juga bisa memperbarui progres dan mengunggah bukti.</p>
+                <a href="https://github.com/axelsavero/simrisk/commit/ce7309367616865ffaa141fee32a9ef71e34fea3">Lihat alur mitigasi ↗</a>
+              </div>
+              <div>
+                <h4>03 / Dashboard dan laporan</h4>
+                <p>Saya menghitung tingkat risiko untuk peta di dashboard. Untuk laporan PDF dan Excel, saya menyiapkan kueri yang menyaring data berdasarkan unit kerja, kategori, dan tahun.</p>
+                <a href="https://github.com/axelsavero/simrisk/commit/e0586edad81dd8efb22eade195ac7a452f47fad3">Lihat kode laporan ↗</a>
+              </div>
+            </div>
+            <figure>
+              <a href="/simrisk.png" aria-label="Perbesar peta risiko SimRisk">
+                <Image src={riskMap} alt="Dua risiko dengan skor 12 dan satu risiko dengan skor 4 dalam matriks dampak dan kemungkinan" unoptimized />
+              </a>
+              <figcaption>Peta risiko SimRisk dengan data contoh. Pilih gambar untuk memperbesar.</figcaption>
+            </figure>
+          </details>
         </article>
         <article className="other">
           <div>

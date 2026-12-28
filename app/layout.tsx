@@ -48,8 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: `
           try {
             const theme = localStorage.getItem("portfolio-theme");
-            if (theme === "light" || theme === "system") {
-              document.documentElement.dataset.theme = theme;
+            if (theme === "light" || (theme === "system" && matchMedia("(prefers-color-scheme: light)").matches)) {
+              document.documentElement.dataset.theme = "light";
             }
           } catch {}
         ` }} />

@@ -13,8 +13,8 @@ export function Hero() {
         <h1>Genta Abdi Fathir</h1>
         <p className="role">Backend Developer</p>
         <p className="intro">
-          Saya membangun SimRisk untuk Universitas Negeri Jakarta dengan Laravel dan PHP.
-          Saya merancang basis data dan mengatur hak akses untuk empat peran pengguna.
+          Di PUSTIKOM Universitas Negeri Jakarta, saya ikut mengembangkan backend SimRisk
+          dengan Laravel dan MySQL. Saya merancang skema data dan alur persetujuan mitigasi risiko.
         </p>
         <div className="actions">
           <a className="button" href="#karya">Lihat proyek ↓</a>

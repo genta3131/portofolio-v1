@@ -40,7 +40,7 @@ export async function readActivity(token: string) {
   const start = Date.parse(profile.createdAt.slice(0, 10));
   const today = Date.parse(updatedAt.slice(0, 10));
   // GitHub limits each contributionsCollection to one year. Use disjoint
-  // 365-day blocks so the latest block doubles as the one-year filter.
+  // blocks to avoid counting any date twice.
   function collection(name: string, from: number, to: number) {
     return `${name}: contributionsCollection(from: "${isoDate(from)}T00:00:00Z", to: "${isoDate(to)}T23:59:59Z") {
       totalCommitContributions
@@ -51,9 +51,7 @@ export async function readActivity(token: string) {
   for (let end = today; end >= start; end -= 365 * dayMs) {
     blocks.push(collection(`part${blocks.length}`, Math.max(start, end - 364 * dayMs), end));
   }
-  const data = await query<Record<string, Collection>>(token, [
-    ...blocks, collection("month", today - 29 * dayMs, today),
-  ].join("\n"));
+  const data = await query<Record<string, Collection>>(token, blocks.join("\n"));
 
   const counts: Record<string, number> = {};
   let total = 0;
@@ -69,12 +67,17 @@ export async function readActivity(token: string) {
     }
   }
   if (expected !== start - dayMs) throw new Error("Incomplete contribution calendar");
+  const monthEnd = Object.keys(counts).sort().at(-1) ?? isoDate(today);
+  const end = Date.parse(monthEnd);
+  const { month } = await query<{ month: Pick<Collection, "totalCommitContributions"> }>(token,
+    `month: contributionsCollection(from: "${isoDate(Math.max(start, end - 29 * dayMs))}T00:00:00Z", to: "${monthEnd}T23:59:59Z") {
+      totalCommitContributions
+    }`);
   return {
-    updatedAt, since: isoDate(start), counts,
+    updatedAt, since: isoDate(start), monthEnd, counts,
     repositories: profile.repositories.totalCount,
     commits: {
-      month: data.month.totalCommitContributions,
-      year: data.part0.totalCommitContributions,
+      month: month.totalCommitContributions,
       all: total,
     },
   };

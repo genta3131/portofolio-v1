@@ -12,7 +12,7 @@ Font Geist Sans dan Geist Mono disediakan paket `geist`. Animasi mengikuti prefe
 
 ## Aktivitas GitHub
 
-Kartu menampilkan kontribusi dan commit yang dihitung GitHub untuk `genta3131` selama 30 hari, 365 hari (default), atau sejak akun dibuat. Tanggal mengikuti UTC. Streak terpanjang menghitung hari berturut-turut dengan kontribusi dalam periode pilihan. Jumlah repo publik milik akun selalu mengikuti data terbaru yang tersedia.
+Kartu menampilkan kontribusi dan commit yang dihitung GitHub untuk `genta3131` selama 30 hari hingga kontribusi terakhir (default) atau sejak akun dibuat hingga hari ini. Tanggal mengikuti UTC. Streak terpanjang menghitung hari berturut-turut dengan kontribusi dalam periode pilihan. Jumlah repo publik milik akun selalu mengikuti data terbaru yang tersedia.
 
 Atur `GITHUB_TOKEN` atau `GH_TOKEN` di server dengan akses baca data publik saja. Hindari awalan `NEXT_PUBLIC_`. Di Vercel, tambahkan variabel untuk Preview dan deploy ulang cabang tersebut. Endpoint `/api/activity` mengambil data dari GitHub GraphQL saat diakses dan menyimpan hasil hingga satu jam. Halaman yang tetap terbuka memeriksa data setiap jam.
 

@@ -363,14 +363,14 @@ footer .actions { gap: 1.75rem; }
 
 .right-column { display: grid; gap: 1.25rem; min-width: 0; }
 .activity a { display: inline-flex; align-items: center; gap: .65rem; }
-.activity p { margin: 1rem 0; }
+.activity p { margin: 1rem 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .75rem; }
 .activity strong { color: var(--text); font-size: 1.3rem; }
 .activity small { color: var(--muted); }
 .activity { container-type: inline-size; }
 .activity small { font-size: .76rem; }
 .ranges {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   padding: .25rem;
   background: var(--ink);
   border-radius: .85rem;
@@ -395,11 +395,6 @@ footer .actions { gap: 1.75rem; }
   scrollbar-width: thin;
   scrollbar-color: var(--rule) transparent;
   padding-bottom: .4rem;
-}
-.calendar[data-period=year] {
-  grid-auto-columns: 1fr;
-  grid-template-rows: repeat(7, calc((100cqw - 52px) / 53));
-  gap: 1px;
 }
 .calendar[data-period=month] {
   grid-template-columns: repeat(15, 1fr);

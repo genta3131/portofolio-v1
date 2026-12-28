@@ -5,7 +5,7 @@ import { siGithub } from "simple-icons";
 import type { ActivityData } from "@/app/api/activity/github";
 import snapshot from "@/app/api/activity/snapshot.json";
 
-const periods = { month: "30 hari", year: "1 tahun", all: "Semua" };
+const periods = { month: "30 hari", all: "Semua" };
 type Period = keyof typeof periods;
 type Feed = ActivityData & { archived: boolean };
 const dateLabel = new Intl.DateTimeFormat("id-ID", {
@@ -17,9 +17,9 @@ const stamp = new Intl.DateTimeFormat("id-ID", {
 });
 
 function calendar(data: Feed, period: Period) {
-  const end = Date.parse(data.updatedAt.slice(0, 10));
+  const end = Date.parse(period === "month" ? data.monthEnd : data.updatedAt.slice(0, 10));
   const available = 1 + (end - Date.parse(data.since)) / 86400000;
-  const length = Math.min(available, { month: 30, year: 365, all: available }[period]);
+  const length = period === "month" ? Math.min(available, 30) : available;
   const days = Array.from({ length }, (_, index) => {
     const time = end - (length - 1 - index) * 86400000;
     const date = new Date(time).toISOString().slice(0, 10);
@@ -39,7 +39,7 @@ function calendar(data: Feed, period: Period) {
 
 export function Activity() {
   const [feed, setFeed] = useState<Feed>({ ...snapshot, archived: true });
-  const [period, setPeriod] = useState<Period>("year");
+  const [period, setPeriod] = useState<Period>("month");
   const [selected, setSelected] = useState<number | null>(null);
   const grid = useRef<HTMLDivElement>(null);
   const { days, longest, total } = useMemo(() => calendar(feed, period), [feed, period]);
@@ -87,7 +87,9 @@ export function Activity() {
           </button>
         ))}
       </div>
-      <p aria-live="polite"><strong>{total} kontribusi</strong></p>
+      <p aria-live="polite"><strong>{total} kontribusi</strong>
+        {period === "month" && total > 0 && <small>Hingga kontribusi terakhir</small>}
+      </p>
       <div className="calendar" data-period={period} ref={grid}
         role="group" aria-label={`Kontribusi harian ${range}. Gunakan tombol panah untuk pindah tanggal.`}
         onMouseLeave={() => setSelected(null)} onBlur={() => setSelected(null)}>

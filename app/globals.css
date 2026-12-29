@@ -229,7 +229,33 @@ summary:hover { color: var(--mint); }
 .steps { margin-block: 1.75rem .5rem; color: var(--muted); line-height: 1.65; }
 h4 { font-weight: 650; margin-bottom: .7rem; color: var(--mint); }
 .study figure { max-width: 44rem; margin: 2rem auto 0; text-align: center; color: var(--muted); font-size: .9rem; }
-.study figure a { display: block; cursor: zoom-in; }
+.map-preview { display: block; width: 100%; cursor: zoom-in; }
+html:has(.map-viewer[open]) { overflow: hidden; }
+.map-viewer {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  overflow: visible;
+}
+.map-viewer::backdrop { background: #03110fe6; cursor: zoom-out; }
+.map-viewer img { width: min(940px, 94vw, calc((100dvh - 6rem) * 940 / 640)); }
+.map-viewer button {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .75rem auto;
+  padding: 0 1rem;
+  min-height: 44px;
+  border-radius: 2rem;
+  background: white;
+  color: #102520;
+  font-weight: 650;
+  cursor: pointer;
+}
+.map-viewer button:hover { background: #a4f3d4; }
+.map-viewer button:focus-visible { outline-color: white; }
+.map-viewer button span { font-size: 1.5rem; }
 .study img { border-radius: .7rem; }
 .journey { align-items: start; }
 .journey li { position: relative; padding: 0 0 1.75rem 1.6rem; margin-left: .3rem; border-left: 1px solid var(--rule); display: flex; flex-direction: column; }

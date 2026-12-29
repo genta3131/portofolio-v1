@@ -1,6 +1,5 @@
 import { RiskDemo } from "./risk-demo";
-import Image from "next/image";
-import riskMap from "../public/simrisk.png";
+import { RiskMap } from "./risk-map";
 import { email } from "./site-footer";
 
 export function Works() {
@@ -42,12 +41,7 @@ export function Works() {
                 <a href="https://github.com/axelsavero/simrisk/commit/e0586edad81dd8efb22eade195ac7a452f47fad3">Lihat kode laporan ↗</a>
               </div>
             </div>
-            <figure>
-              <a href="/simrisk.png" aria-label="Perbesar peta risiko SimRisk">
-                <Image src={riskMap} alt="Dua risiko dengan skor 12 dan satu risiko dengan skor 4 dalam matriks dampak dan kemungkinan" unoptimized />
-              </a>
-              <figcaption>Peta risiko SimRisk dengan data contoh. Pilih gambar untuk memperbesar.</figcaption>
-            </figure>
+            <RiskMap />
           </details>
         </article>
         <article className="other">

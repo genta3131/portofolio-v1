@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gentaabdi-portofolio.vercel.app"),
-  title: "Genta Abdi Fathir — Backend Developer",
+  title: "Genta Abdi Fathir - Backend Developer",
   description:
     "Portofolio Genta Abdi Fathir, Backend Developer Laravel dan PHP di Jakarta. Lihat SimRisk, sistem manajemen risiko untuk Universitas Negeri Jakarta.",
   openGraph: {

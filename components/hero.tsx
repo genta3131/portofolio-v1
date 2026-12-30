@@ -19,7 +19,7 @@ export function Hero() {
           </div>
         </div>
         <div className="hero-base">
-          <a href="#karya" className="scroll-link"><ArrowDown size={17}/>Gulir ke bawah</a>
+          <a href="#tentang" className="scroll-link"><ArrowDown size={17}/>Gulir ke bawah</a>
           <div className="socials">
             <a href="https://github.com/genta3131" aria-label="GitHub Genta">
               <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path} fill="currentColor"/></svg>

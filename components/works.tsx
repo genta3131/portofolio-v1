@@ -26,7 +26,7 @@ export function Works() {
   return (
     <section id="karya" className="wrap section">
       <div className="heading reveal">
-        <p className="eyebrow">01 / Portofolio</p>
+        <p className="eyebrow">02 / Portofolio</p>
         <h2>Proyek pilihan<span>.</span></h2>
       </div>
       <article className="project reveal">

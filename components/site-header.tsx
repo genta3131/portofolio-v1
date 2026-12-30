@@ -7,8 +7,8 @@ import { useActiveSection } from "./use-active-section";
 
 const links = [
   ["beranda", "Beranda"],
-  ["karya", "Proyek"],
   ["tentang", "Tentang"],
+  ["karya", "Proyek"],
   ["pengalaman", "Pengalaman"],
   ["kontak", "Kontak"],
 ];
@@ -19,10 +19,16 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+  const planet = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const bar = header.current;
-    const scroll = () => bar?.classList.toggle("scrolled", window.scrollY > 24);
+    const icon = planet.current;
+    const scroll = () => {
+      const y = Math.max(0, window.scrollY);
+      bar?.classList.toggle("scrolled", y > 24);
+      icon?.style.setProperty("--planet-angle", `${y / 4}deg`);
+    };
     scroll();
     window.addEventListener("scroll", scroll, { passive: true });
     return () => window.removeEventListener("scroll", scroll);
@@ -53,7 +59,7 @@ export function SiteHeader() {
     <header ref={header} data-open={open}>
       <div className="wrap bar">
         <a className="brand" href="#beranda" onClick={() => setOpen(false)} aria-label="Genta, beranda">
-          <svg viewBox="0 0 50 44" aria-hidden="true">
+          <svg ref={planet} viewBox="0 0 50 44" aria-hidden="true">
             <g transform="rotate(-34 25 22)">
               <circle cx="25" cy="22" r="14" fill="none" stroke="currentColor" strokeWidth="5.5" />
               <path fill="var(--accent)" d="M10 17C-6 18-11 31 24 31C59 31 55 18 40 17L41 19C54 24 36 26 24 26C12 26-4 24 9 19Z" />

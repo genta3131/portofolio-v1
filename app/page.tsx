@@ -15,8 +15,8 @@ export default function Home() {
       <SiteHeader />
       <main id="konten">
         <Hero />
-        <Works />
         <About />
+        <Works />
         <div className="wrap section journey" id="pengalaman">
           <p className="eyebrow">03 / Perjalanan</p>
           <div className="history">

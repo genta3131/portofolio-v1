@@ -4,7 +4,7 @@ Landing page berbahasa Indonesia untuk Genta Abdi Fathir. Dibangun dengan Next.j
 
 Jalankan `npm ci` lalu `npm run dev`. Periksa dengan `npm run lint` dan `npm run build`.
 
-Konten ada di `components/`. Navigasi utama menuju #beranda, #karya, #tentang, #pengalaman dan #kontak. Keahlian dan pendidikan juga bisa diakses di #keahlian dan #pendidikan.
+Konten ada di `components/`. Navigasi utama menuju #beranda, #tentang, #karya, #pengalaman dan #kontak. Keahlian dan pendidikan juga bisa diakses di #keahlian dan #pendidikan.
 
 Simulasi risiko mengalikan kemungkinan dan dampak (1–5) dengan ambang 3, 9, dan 17 sesuai model IdentifyRisk di SimRisk. Pilih sel matriks dengan klik atau tombol panah, atau geser kontrol di bawahnya. Studi kasus menautkan commit terkait. Foto, ilustrasi dengan data contoh, dan CV ada di `public/`.
 

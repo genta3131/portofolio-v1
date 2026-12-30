@@ -11,7 +11,7 @@ export function About() {
         <span><MapPin size={16} />Jakarta, Indonesia</span>
       </div>
       <div>
-        <p className="eyebrow">02 / Profil</p>
+        <p className="eyebrow">01 / Profil</p>
         <h2>Tentang saya<span>.</span></h2>
         <p className="prose">Saya Genta, lulusan Pendidikan Teknik Informatika dan Komputer di Universitas Negeri Jakarta. Saya suka mengurai alur kerja yang rumit menjadi aturan yang jelas di dalam kode.</p>
         <p className="prose">Saat mengajar Informatika, saya belajar menjelaskan logika program selangkah demi selangkah. Kebiasaan itu juga membantu saya saat membahas rancangan sistem bersama tim.</p>

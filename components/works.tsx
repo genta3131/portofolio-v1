@@ -1,29 +1,30 @@
+import Image from "next/image";
+import { ArrowUpRight, Plus } from "lucide-react";
+import horn from "../public/volunteer.webp";
 import { RiskDemo } from "./risk-demo";
 import { RiskMap } from "./risk-map";
 import { email } from "./site-footer";
 
 export function Works() {
   return (
-    <section id="karya" className="projects block-space">
+    <section id="karya" className="projects chapter">
       <div className="wrap">
-        <p className="label">02 / Proyek</p>
-        <h2>Proyek pilihan</h2>
-        <article className="featured">
+        <p className="label">02 / Portofolio</p>
+        <h2>Proyek pilihan<span>.</span></h2>
+        <article className="featured reveal">
           <div>
-            <p className="label">Backend / PUSTIKOM UNJ</p>
+            <p className="label">Backend · 2025</p>
             <h3>SimRisk</h3>
-            <p>Unit kerja di UNJ perlu melacak risiko dari pencatatan hingga mitigasi.
-              Saya mengembangkan relasi data risiko dan aturan yang menentukan siapa yang
-              bisa mengajukan, menyetujui, atau menolak mitigasi.</p>
-            <strong>Laravel 12 · MySQL · Eloquent ORM</strong>
+            <p>Bersama tim PUSTIKOM UNJ, saya mengembangkan sistem manajemen risiko. Saya merancang relasi data dan mengatur hak akses pengguna berdasarkan peran dan unit kerja.</p>
+            <strong>Laravel 12 · MySQL · React · Inertia.js</strong>
           </div>
           <RiskDemo />
           <div className="actions">
-            <a href="https://github.com/axelsavero/simrisk">Kode di GitHub ↗</a>
-            <a href={`mailto:${email}?subject=Diskusi%20SimRisk`}>Tanya tentang SimRisk ↗</a>
+            <a href="https://github.com/axelsavero/simrisk">Kode di GitHub <ArrowUpRight/></a>
+            <a href={`mailto:${email}?subject=Diskusi%20SimRisk`}>Tanya tentang SimRisk <ArrowUpRight/></a>
           </div>
           <details className="study">
-            <summary>Studi kasus teknis SimRisk</summary>
+            <summary>Studi kasus teknis SimRisk <Plus/></summary>
             <div className="steps">
               <div>
                 <h4>01 / Skema data</h4>
@@ -44,12 +45,14 @@ export function Works() {
             <RiskMap />
           </details>
         </article>
-        <article className="other">
+        <article className="other reveal">
+          <Image className="horn" src={horn} alt="" loading="eager" unoptimized/>
           <div>
-            <h3>Platform relawan dan acara</h3>
-            <p>Prototipe Figma untuk pendaftaran, pembagian tugas, dan presensi relawan.</p>
+            <p className="label">UI/UX · 2023</p>
+            <h3>Platform relawan</h3>
+            <p>Saya merancang prototipe interaktif di Figma agar calon relawan bisa menemukan acara dan mendaftar. Alurnya berlanjut ke pembagian tugas dan presensi.</p>
+            <a href={`mailto:${email}?subject=Permintaan%20akses%20prototipe%20relawan`}>Minta akses prototipe <ArrowUpRight/></a>
           </div>
-          <a href={`mailto:${email}?subject=Permintaan%20akses%20prototipe%20relawan`}>Minta akses prototipe ↗</a>
         </article>
       </div>
     </section>

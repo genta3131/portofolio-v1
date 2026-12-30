@@ -1,35 +1,35 @@
 import Image from "next/image";
-import portrait from "../public/genta.webp";
+import { ArrowDownRight, Download } from "lucide-react";
+import computer from "../public/computer.webp";
+import { Terminal } from "./terminal";
 
 export function Hero() {
   return (
-    <section id="beranda" className="wrap hero">
-      <div className="status">Terbuka untuk kerja </div>
-      <div className="portrait">
-        <Image src={portrait} alt="Genta Abdi Fathir" preload
-          sizes="(max-width: 767px) 35vw, (max-width: 1200px) 31vw, 400px" />
-        <span className="location">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" />
+    <section id="beranda" className="cover wrap">
+      <div className="cover-copy">
+        <p className="hello">
+          Halo, saya <strong>Genta Abdi Fathir</strong>
+          <svg viewBox="0 0 43 42" fill="none" strokeWidth="4" strokeLinecap="round" aria-hidden="true">
+            <path d="m5 21 1-15m8 18L28 7m-8 24 18-5"/>
           </svg>
-          Jakarta, ID
-        </span>
-        <span className="brace" aria-hidden="true">&lt;/&gt;</span>
-      </div>
-      <div id="tentang">
-        <h1>Genta Abdi Fathir<span>.</span></h1>
-        <p className="role">Backend Developer</p>
-        <p className="intro">
-          Di PUSTIKOM Universitas Negeri Jakarta, saya ikut mengembangkan backend SimRisk
-          dengan Laravel dan MySQL. Saya merancang skema data dan alur persetujuan mitigasi risiko.
         </p>
+        <h1>Backend <br/>Developer<span>.</span></h1>
+        <p className="lead">Saya membangun aplikasi web dengan Laravel dan MySQL, dari skema data hingga alur persetujuan.</p>
         <div className="actions">
-          <a className="button" href="#karya">Lihat proyek ↘</a>
-          <a className="button secondary" href="/CV_GentaAbdiFathir.pdf" download>Unduh CV
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
-            </svg></a>
+          <a className="pill primary" href="#karya">Lihat proyek <ArrowDownRight /></a>
+          <a className="download" href="/CV_GentaAbdiFathir.pdf" download>Unduh CV <Download /></a>
         </div>
+      </div>
+      <div className="art">
+        <Terminal>
+          <Image src={computer} alt="" preload unoptimized draggable={false} />
+          <span className="psst" aria-hidden="true">
+            <svg viewBox="0 0 90 58" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M85 53C60 51 57 6 80 16C96 23 52 65 5 8M5 8l21 5M5 8l1 20" />
+            </svg>
+            Klik aku!
+          </span>
+        </Terminal>
       </div>
     </section>
   );

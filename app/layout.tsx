@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import "@fontsource/anton/latin-400.css";
+import "@fontsource/caveat/latin-700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
     type: "profile",
     title: "Genta Abdi Fathir - Backend Developer",
     description:
-      "Backend developer Laravel/PHP, pembangun SimRisk. Jakarta, Indonesia.",
+      "Backend developer Laravel/PHP, kontributor SimRisk. Jakarta, Indonesia.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Genta Abdi Fathir - Backend Developer" }],
     locale: "id_ID",
   },
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Genta Abdi Fathir - Backend Developer",
     description:
-      "Backend developer Laravel/PHP, pembangun SimRisk. Jakarta, Indonesia.",
+      "Backend developer Laravel/PHP, kontributor SimRisk. Jakarta, Indonesia.",
     images: ["/og.png"],
   },
   robots: { index: true, follow: true },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#091412",
+  themeColor: "#faf5e9",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -44,8 +46,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: `
           try {
             const theme = localStorage.getItem("portfolio-theme");
-            if (theme === "light" || (theme === "system" && matchMedia("(prefers-color-scheme: light)").matches)) {
-              document.documentElement.dataset.theme = "light";
+            if (theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+              document.documentElement.dataset.theme = "dark";
             }
           } catch {}
         ` }} />

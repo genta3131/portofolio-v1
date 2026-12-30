@@ -1,28 +1,25 @@
-import { Activity } from "@/components/activity";
-import { Motion } from "@/components/motion";
-import { Education } from "@/components/education";
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
-import { Works } from "@/components/works";
-import { Experience } from "@/components/experience";
 import { Skills } from "@/components/skills";
+import { About } from "@/components/about";
+import { Works } from "@/components/works";
+import { Education } from "@/components/education";
+import { Experience } from "@/components/experience";
 import { SiteFooter } from "@/components/site-footer";
 
 export default function Home() {
   return (
     <>
-      <Motion />
       <SiteHeader />
       <main id="konten">
         <Hero />
         <Skills />
+        <About />
         <Works />
-        <div className="wrap journey">
+        <div className="wrap chapter history" id="pengalaman">
+          <p className="label">03 / Perjalanan</p>
           <Experience />
-          <div className="right-column">
-            <Education />
-            <Activity />
-          </div>
+          <Education />
         </div>
       </main>
       <SiteFooter />

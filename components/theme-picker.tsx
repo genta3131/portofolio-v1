@@ -3,14 +3,14 @@
 import { useEffect } from "react";
 
 function syncThemeColor() {
-  const light = document.documentElement.dataset.theme === "light";
+  const light = document.documentElement.dataset.theme !== "dark";
   document.querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", light ? "#fafcf9" : "#091412");
+    ?.setAttribute("content", light ? "#faf5e9" : "#1c1b18");
 }
 
 function applyTheme() {
   const root = document.documentElement;
-  const next = root.dataset.theme === "light" ? "dark" : "light";
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = next;
   syncThemeColor();
   try {

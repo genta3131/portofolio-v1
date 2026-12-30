@@ -1,0 +1,101 @@
+html:has(.console[open]) { overflow: hidden; }
+
+.console {
+  --paper: #fff6df;
+  --ink: #1e1c18;
+  --signal: #ff5726;
+  --pad: clamp(.75rem, 4vw, 1.4rem);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(36rem, 94vw);
+  max-height: 93dvh;
+  padding: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 .92rem/1.55 var(--mono);
+  text-align: left;
+  letter-spacing: normal;
+  text-transform: none;
+  border: 3px solid var(--ink);
+  border-radius: .9rem;
+  box-shadow: 0 0 0 2px var(--paper), .5rem .6rem 0 var(--ink);
+  overscroll-behavior: contain;
+}
+.console::backdrop { background: #191509ad; backdrop-filter: blur(4px); }
+.console button {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+}
+.console :is(a, button, .console-log):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.console .console-bar, .console form, .console label, .console .console-keys {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.console .console-bar {
+  padding: .3rem var(--pad);
+  justify-content: space-between;
+  background: var(--signal);
+  color: var(--ink);
+}
+.console .console-bar b::before { content: ">_ "; }
+.console .console-bar button { font-weight: 700; min-height: 2.5rem; }
+.console .console-bar button span { font-size: 1.3rem; vertical-align: -.04em; }
+.console .console-bar button:hover { text-decoration: underline; }
+.console .console-log {
+  padding: var(--pad);
+  height: clamp(7rem, 28dvh, 11.5rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: repeating-linear-gradient(#ffffff04 0 2px, transparent 2px 4px);
+  scrollbar-color: var(--signal) transparent;
+  scrollbar-width: thin;
+}
+.console .console-log:focus-visible { outline-offset: -3px; }
+.console .console-log div + div { margin-top: 1rem; }
+.console .console-log b, .console form b { color: #ff956c; }
+.console a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.console form {
+  margin-inline: var(--pad);
+  border-bottom: 2px solid #fff6df50;
+  padding-bottom: .2rem;
+}
+.console form:focus-within { border-color: var(--signal); }
+.console label, .console input { flex: 1; min-width: 0; }
+.console input {
+  font: inherit;
+  font-size: 1rem;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  background: none;
+  caret-color: var(--signal);
+}
+.console input::placeholder { color: #fff6df99; }
+.console form button { width: 2.5rem; height: 2.5rem; font-size: 1.5rem; }
+.console form button:hover, .console a:hover { color: #ff956c; }
+.console .console-keys { padding: 1rem var(--pad) 1.3rem; flex-wrap: wrap; gap: .55rem; }
+.console .console-keys button {
+  flex: 1;
+  min-height: 2.1rem;
+  padding: .25rem .55rem;
+  font-size: .8rem;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: .32rem;
+  box-shadow: 0 .18rem 0 #c7b99c;
+}
+.console .console-keys button:is(:hover, :focus-visible) {
+  background: var(--signal);
+  box-shadow: 0 .18rem 0 #b7411c;
+  outline-color: var(--paper);
+}
+.console .console-keys button:active { translate: 0 .15rem; box-shadow: none; }

@@ -5,7 +5,7 @@ import { useEffect } from "react";
 function syncThemeColor() {
   const light = document.documentElement.dataset.theme === "light";
   document.querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", light ? "#fafcf9" : "#091412");
+    ?.setAttribute("content", light ? "#f6f9ff" : "#03060e");
 }
 
 function applyTheme() {

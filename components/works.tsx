@@ -1,57 +1,72 @@
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { RiskDemo } from "./risk-demo";
 import { RiskMap } from "./risk-map";
+import { VolunteerArt } from "./volunteer-art";
 import { email } from "./site-footer";
+
+const evidence = [
+  {
+    title: "Skema data",
+    body: "Satu risiko bisa punya beberapa penyebab, dampak, dan tindakan penanganan. Saya membuat migrasi Laravel dan memodelkan hubungan satu ke banyak ini di Eloquent.",
+    hash: "e32847fdcc148ff4d229100a062559e10f59a8e1",
+  },
+  {
+    title: "Persetujuan mitigasi",
+    body: "Saya memeriksa peran dan unit kerja pengguna sebelum mengizinkan pengajuan, persetujuan, atau penolakan. Setelah disetujui, unit bisa memperbarui progres dan mengunggah bukti.",
+    hash: "ce7309367616865ffaa141fee32a9ef71e34fea3",
+  },
+  {
+    title: "Peta & laporan",
+    body: "Saya menghitung tingkat risiko untuk matriks di dashboard dan menyiapkan kueri laporan PDF dan Excel dengan filter unit kerja, kategori, dan tahun.",
+    hash: "e0586edad81dd8efb22eade195ac7a452f47fad3",
+  },
+];
 
 export function Works() {
   return (
-    <section id="karya" className="projects block-space">
-      <div className="wrap">
-        <p className="label">02 / Proyek</p>
-        <h2>Proyek pilihan</h2>
-        <article className="featured">
-          <div>
-            <p className="label">Backend / PUSTIKOM UNJ</p>
-            <h3>SimRisk</h3>
-            <p>Unit kerja di UNJ perlu melacak risiko dari pencatatan hingga mitigasi.
-              Saya mengembangkan relasi data risiko dan aturan yang menentukan siapa yang
-              bisa mengajukan, menyetujui, atau menolak mitigasi.</p>
-            <strong>Laravel 12 · MySQL · Eloquent ORM</strong>
-          </div>
-          <RiskDemo />
-          <div className="actions">
-            <a href="https://github.com/axelsavero/simrisk">Kode di GitHub ↗</a>
-            <a href={`mailto:${email}?subject=Diskusi%20SimRisk`}>Tanya tentang SimRisk ↗</a>
-          </div>
-          <details className="study">
-            <summary>Studi kasus teknis SimRisk</summary>
+    <section id="karya" className="wrap section">
+      <div className="heading reveal">
+        <p className="eyebrow">01 / Portofolio</p>
+        <h2>Proyek pilihan<span>.</span></h2>
+      </div>
+      <article className="project reveal">
+        <RiskDemo />
+        <div className="project-copy">
+          <p className="meta">Backend Developer <span>/</span> 2025</p>
+          <h3>SimRisk</h3>
+          <p className="prose">Di PUSTIKOM Universitas Negeri Jakarta, saya ikut membangun sistem manajemen risiko. Saya merancang relasi data dan mengatur siapa yang bisa mengajukan dan menyetujui mitigasi di tiap unit kerja.</p>
+          <ul className="tags"><li>Laravel 12</li><li>PHP</li><li>MySQL</li><li>Inertia.js</li></ul>
+        </div>
+        <details className="study">
+          <summary>Studi kasus teknis <ChevronDown size={19}/></summary>
+          <div className="case">
             <div className="steps">
-              <div>
-                <h4>01 / Skema data</h4>
-                <p>Saya membuat migrasi Laravel untuk menyimpan data risiko di MySQL. Dengan relasi <code>hasMany</code> di Eloquent, satu risiko bisa memiliki beberapa penyebab, dampak, dan tindakan penanganan.</p>
-                <a href="https://github.com/axelsavero/simrisk/commit/e32847fdcc148ff4d229100a062559e10f59a8e1">Lihat migrasi dan model ↗</a>
-              </div>
-              <div>
-                <h4>02 / Persetujuan mitigasi</h4>
-                <p>Saya memeriksa peran dan unit kerja pengguna untuk menentukan siapa yang boleh mengajukan, menyetujui, atau menolak mitigasi. Pengguna juga bisa memperbarui progres dan mengunggah bukti.</p>
-                <a href="https://github.com/axelsavero/simrisk/commit/ce7309367616865ffaa141fee32a9ef71e34fea3">Lihat alur mitigasi ↗</a>
-              </div>
-              <div>
-                <h4>03 / Dashboard dan laporan</h4>
-                <p>Saya menghitung tingkat risiko untuk peta di dashboard. Untuk laporan PDF dan Excel, saya menyiapkan kueri yang menyaring data berdasarkan unit kerja, kategori, dan tahun.</p>
-                <a href="https://github.com/axelsavero/simrisk/commit/e0586edad81dd8efb22eade195ac7a452f47fad3">Lihat kode laporan ↗</a>
-              </div>
+              {evidence.map(({title, body, hash}) => (
+                <div key={hash}>
+                  <h4>{title}</h4>
+                  <p className="prose">{body}</p>
+                  <a className="outbound" href={`https://github.com/axelsavero/simrisk/commit/${hash}`}>Commit {hash.slice(0, 7)} <ArrowUpRight size={16}/></a>
+                </div>
+              ))}
             </div>
             <RiskMap />
-          </details>
-        </article>
-        <article className="other">
-          <div>
-            <h3>Platform relawan dan acara</h3>
-            <p>Prototipe Figma untuk pendaftaran, pembagian tugas, dan presensi relawan.</p>
           </div>
-          <a href={`mailto:${email}?subject=Permintaan%20akses%20prototipe%20relawan`}>Minta akses prototipe ↗</a>
-        </article>
-      </div>
+        </details>
+        <a className="code-link outbound" href="https://github.com/axelsavero/simrisk">GitHub <ArrowUpRight size={17}/></a>
+      </article>
+      <article className="project volunteer reveal">
+        <figure>
+          <VolunteerArt />
+          <figcaption>Ilustrasi konsep dengan contoh kegiatan.</figcaption>
+        </figure>
+        <div className="project-copy">
+          <p className="meta">UI/UX Designer <span>/</span> 2023</p>
+          <h3>Platform relawan</h3>
+          <p className="prose">Bagaimana calon relawan bisa menemukan kegiatan yang cocok? Saya merancang alur dari pencarian acara dan pendaftaran hingga pembagian tugas dan presensi dalam prototipe interaktif.</p>
+          <ul className="tags"><li>Figma</li><li>UI/UX</li><li>Prototipe</li></ul>
+          <a className="outbound" href={`mailto:${email}?subject=Permintaan%20akses%20prototipe%20relawan`}>Minta akses prototipe <ArrowUpRight size={18}/></a>
+        </div>
+      </article>
     </section>
   );
 }

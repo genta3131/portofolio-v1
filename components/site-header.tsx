@@ -1,43 +1,83 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ThemePicker } from "./theme-picker";
 import { useActiveSection } from "./use-active-section";
 
 const links = [
-  { id: "beranda", label: "Profil", icon: "M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0" },
-  { id: "keahlian", label: "Keahlian", icon: "m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" },
-  { id: "karya", label: "Proyek", icon: "M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M3 10h18" },
-  { id: "pengalaman", label: "Pengalaman", short: "Riwayat", icon: "M9 7V4h6v3M3 7h18v13H3zM3 12q9 4 18 0M12 13v3" },
-  { id: "pendidikan", label: "Pendidikan", short: "Kuliah", icon: "M2 9l10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7" },
-  { id: "kontak", label: "Kontak", icon: "M3 5h18v14H3zM3 6l9 7 9-7" },
+  ["beranda", "Beranda"],
+  ["karya", "Proyek"],
+  ["tentang", "Tentang"],
+  ["pengalaman", "Pengalaman"],
+  ["kontak", "Kontak"],
 ];
-const ids = links.map(({ id }) => id);
+const ids = links.map(([id]) => id);
 
 export function SiteHeader() {
   const [active] = useActiveSection(ids);
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const bar = header.current;
+    const scroll = () => bar?.classList.toggle("scrolled", window.scrollY > 24);
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => window.removeEventListener("scroll", scroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    function outside(event: Event) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menu.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [open]);
 
   return (
-    <header>
+    <header ref={header} data-open={open}>
       <div className="wrap bar">
-        <a className="logo" href="#beranda">genta<span>.</span></a>
-        <nav aria-label="Navigasi utama">
-          {links.map(({ id, label, short, icon }) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
-              <svg className="md:hidden" width="21" height="21" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" strokeWidth="1.8"
-                strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d={icon} />
-              </svg>
-              {short ? (
-                <>
-                  <span className="md:hidden">{short}</span>
-                  <span className="hidden md:inline">{label}</span>
-                </>
-              ) : label}
-            </a>
+        <a className="brand" href="#beranda" onClick={() => setOpen(false)} aria-label="Genta, beranda">
+          <svg viewBox="0 0 50 44" aria-hidden="true">
+            <g transform="rotate(-34 25 22)">
+              <circle cx="25" cy="22" r="14" fill="none" stroke="currentColor" strokeWidth="5.5" />
+              <path fill="var(--accent)" d="M10 17C-6 18-11 31 24 31C59 31 55 18 40 17L41 19C54 24 36 26 24 26C12 26-4 24 9 19Z" />
+              <circle cx="44" cy="10" r="2.5" fill="var(--accent)" />
+            </g>
+          </svg>
+          <span>Genta<span>.</span></span>
+        </a>
+        <button className="menu" type="button" ref={menu} aria-label={open ? "Tutup menu" : "Buka menu"}
+          aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
+          {open ? <X/> : <Menu/>}
+        </button>
+        <nav aria-label="Navigasi utama" id="navigation">
+          {links.map(([id, label]) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}
+              onClick={() => setOpen(false)}>{label}</a>
           ))}
         </nav>
-        <ThemePicker />
+        <div className="utilities">
+          <ThemePicker />
+          <a className="contact-link" href="#kontak" onClick={() => setOpen(false)}>
+            Hubungi saya <ArrowUpRight size={17} />
+          </a>
+        </div>
       </div>
     </header>
   );

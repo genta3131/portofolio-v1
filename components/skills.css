@@ -1,0 +1,159 @@
+.tech-map {
+  container-type: inline-size;
+  min-width: 0;
+  width: 100%;
+}
+
+.tech-circuit {
+  --chip: clamp(2.5rem, 9.2cqi, 3.5rem);
+  --hub: clamp(2rem, 10cqi, 4rem);
+  --spine: calc(var(--hub) / 2 + 3.5cqi);
+  --wire: color-mix(in srgb, var(--cyan) 46%, var(--rule));
+  position: relative;
+  padding: 0.7rem 2cqi 0.7rem var(--spine);
+  background:
+    radial-gradient(color-mix(in srgb, var(--cyan) 13%, transparent) 0.8px, transparent 1px) center / 16px 16px,
+    color-mix(in srgb, var(--card) 60%, var(--ink));
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  color: var(--text);
+}
+
+.tech-lane {
+  --inset: calc(var(--hub) / 2 + 4cqi);
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 8rem;
+  padding-left: var(--inset);
+}
+
+.tech-lane dt {
+  position: absolute;
+  inset: 0.65rem 0 auto var(--inset);
+  text-align: center;
+  font: 500 0.6875rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--cyan);
+}
+
+/* The return wire links all three rails at their vertical centers. */
+.tech-lane::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--inset);
+  border-top: 1px solid var(--wire);
+}
+.tech-lane:first-child::before,
+.tech-lane:last-child::before {
+  height: 100%;
+  border-left: 1px solid var(--wire);
+  border-top-left-radius: 0.9rem;
+}
+.tech-lane:last-child::before {
+  transform: scaleY(-1);
+  top: calc(-50% + 1px);
+}
+
+.tech-hub {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: var(--hub);
+  aspect-ratio: 1;
+  border-radius: 19%;
+  color: var(--cyan);
+  border: 1px solid currentColor;
+  outline: 1px solid var(--wire);
+  outline-offset: 4px;
+  background: color-mix(in srgb, var(--cyan) 10%, var(--ink));
+  box-shadow: 0 0 2rem color-mix(in srgb, var(--cyan) 17%, transparent);
+  z-index: 1;
+}
+.tech-hub svg { width: 58%; height: auto; }
+
+.tech-lane ul {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+}
+.tech-lane ul::before,
+.tech-lane ul::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 16.6667%;
+  left: 0;
+  height: 1px;
+  background: var(--wire);
+  z-index: -1;
+}
+.tech-lane:nth-child(2) ul::before,
+.tech-lane:nth-child(2) ul::after { right: 12.5%; }
+.tech-lane ul::after {
+  height: 5px;
+  margin-top: -2px;
+  background: radial-gradient(circle, var(--cyan) 2px, transparent 2.5px) 0 50% / 6px 6px no-repeat;
+  filter: drop-shadow(0 0 4px var(--cyan));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tech-lane ul::after { animation: tech-packet 6s linear infinite; }
+  .tech-lane:nth-child(2) ul::after { animation-delay: -2s; }
+  .tech-lane:last-child ul::after { animation-delay: -4s; }
+}
+@keyframes tech-packet {
+  0% { opacity: 0; }
+  6%, 68% { opacity: 1; }
+  74%, 100% { background-position: 100% 50%; opacity: 0; }
+}
+
+.tech-lane li {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+.tech-chip {
+  display: grid;
+  place-items: center;
+  width: var(--chip);
+  aspect-ratio: 1;
+  background: var(--card);
+  border-radius: 22%;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, var(--rule));
+  box-shadow: 0 3px 10px #0001;
+}
+.tech-chip svg {
+  width: 53%;
+  height: auto;
+  filter: saturate(0.87) brightness(1.25);
+}
+[data-theme="light"] .tech-chip svg { filter: brightness(0.82); }
+.tech-name {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(0.6875rem, 2.4cqi, 0.85rem);
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+@container (width < 25rem) {
+  .tech-lane { --inset: 5.5cqi; }
+  .tech-name { font-size: 0.6875rem; }
+}
+@container (width < 21rem) {
+  .tech-circuit { --spine: 4cqi; --chip: 12cqi; }
+  .tech-hub { width: 0.625rem; border-radius: 50%; }
+  .tech-hub svg { display: none; }
+  .tech-name { overflow-wrap: anywhere; }
+}

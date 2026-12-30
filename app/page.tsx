@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
 import { Works } from "@/components/works";
 import { Experience } from "@/components/experience";
-import { Skills } from "@/components/skills";
+import { About } from "@/components/about";
 import { SiteFooter } from "@/components/site-footer";
 
 export default function Home() {
@@ -15,9 +15,9 @@ export default function Home() {
       <SiteHeader />
       <main id="konten">
         <Hero />
-        <Skills />
+        <About />
         <Works />
-        <div className="wrap journey">
+        <div className="wrap journey section" id="pengalaman">
           <Experience />
           <div className="right-column">
             <Education />

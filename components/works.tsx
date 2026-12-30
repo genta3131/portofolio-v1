@@ -1,55 +1,50 @@
+import { ArrowUpRight, Plus } from "lucide-react";
 import { RiskDemo } from "./risk-demo";
+import { RiskFlow } from "./risk-flow";
 import { RiskMap } from "./risk-map";
 import { email } from "./site-footer";
+import { VolunteerArt } from "./volunteer-art";
 
 export function Works() {
   return (
-    <section id="karya" className="projects block-space">
+    <section id="karya" className="projects section">
       <div className="wrap">
-        <p className="label">02 / Proyek</p>
-        <h2>Proyek pilihan</h2>
+        <h2>Proyek pilihan<span>.</span></h2>
         <article className="featured">
-          <div>
-            <p className="label">Backend / PUSTIKOM UNJ</p>
-            <h3>SimRisk</h3>
-            <p>Unit kerja di UNJ perlu melacak risiko dari pencatatan hingga mitigasi.
-              Saya mengembangkan relasi data risiko dan aturan yang menentukan siapa yang
-              bisa mengajukan, menyetujui, atau menolak mitigasi.</p>
-            <strong>Laravel 12 · MySQL · Eloquent ORM</strong>
-          </div>
-          <RiskDemo />
-          <div className="actions">
-            <a href="https://github.com/axelsavero/simrisk">Kode di GitHub ↗</a>
-            <a href={`mailto:${email}?subject=Diskusi%20SimRisk`}>Tanya tentang SimRisk ↗</a>
-          </div>
-          <details className="study">
-            <summary>Studi kasus teknis SimRisk</summary>
-            <div className="steps">
-              <div>
-                <h4>01 / Skema data</h4>
-                <p>Saya membuat migrasi Laravel untuk menyimpan data risiko di MySQL. Dengan relasi <code>hasMany</code> di Eloquent, satu risiko bisa memiliki beberapa penyebab, dampak, dan tindakan penanganan.</p>
-                <a href="https://github.com/axelsavero/simrisk/commit/e32847fdcc148ff4d229100a062559e10f59a8e1">Lihat migrasi dan model ↗</a>
-              </div>
-              <div>
-                <h4>02 / Persetujuan mitigasi</h4>
-                <p>Saya memeriksa peran dan unit kerja pengguna untuk menentukan siapa yang boleh mengajukan, menyetujui, atau menolak mitigasi. Pengguna juga bisa memperbarui progres dan mengunggah bukti.</p>
-                <a href="https://github.com/axelsavero/simrisk/commit/ce7309367616865ffaa141fee32a9ef71e34fea3">Lihat alur mitigasi ↗</a>
-              </div>
-              <div>
-                <h4>03 / Dashboard dan laporan</h4>
-                <p>Saya menghitung tingkat risiko untuk peta di dashboard. Untuk laporan PDF dan Excel, saya menyiapkan kueri yang menyaring data berdasarkan unit kerja, kategori, dan tahun.</p>
-                <a href="https://github.com/axelsavero/simrisk/commit/e0586edad81dd8efb22eade195ac7a452f47fad3">Lihat kode laporan ↗</a>
-              </div>
+          <div className="project-head">
+            <div>
+              <p className="label">Backend / PUSTIKOM UNJ / 2025</p>
+              <h3>SimRisk</h3>
             </div>
-            <RiskMap />
+            <a className="outbound" href="https://github.com/axelsavero/simrisk">Kode di GitHub <ArrowUpRight size={18}/></a>
+          </div>
+          <p className="prose">
+            Bersama tim PUSTIKOM, saya mengembangkan sistem untuk mencatat dan memantau risiko di UNJ.
+            Pilih bagian diagram untuk melihat kontribusi saya beserta commit di GitHub.
+          </p>
+          <RiskFlow />
+          <details className="study">
+            <summary>Simulasi dan peta risiko <Plus size={22}/></summary>
+            <div className="examples">
+              <div>
+                <RiskDemo />
+                <p>Geser kemungkinan atau dampak untuk melihat perubahan skor dan tingkat risiko.</p>
+              </div>
+              <RiskMap />
+            </div>
           </details>
         </article>
-        <article className="other">
+        <article className="volunteer">
           <div>
-            <h3>Platform relawan dan acara</h3>
-            <p>Prototipe Figma untuk pendaftaran, pembagian tugas, dan presensi relawan.</p>
+            <p className="label">UI/UX / Proyek independen / 2023</p>
+            <h3>Platform relawan</h3>
+            <p className="prose">Bagaimana calon relawan menemukan kegiatan yang sesuai dengan minat dan jadwal mereka? Saya merancang alur pencarian hingga pendaftaran di Figma, lengkap dengan pembagian tugas dan presensi untuk panitia.</p>
+            <a className="outbound" href={`mailto:${email}?subject=Permintaan%20akses%20prototipe%20relawan`}>Minta akses prototipe <ArrowUpRight size={18}/></a>
           </div>
-          <a href={`mailto:${email}?subject=Permintaan%20akses%20prototipe%20relawan`}>Minta akses prototipe ↗</a>
+          <figure>
+            <VolunteerArt />
+            <figcaption>Ilustrasi konsep</figcaption>
+          </figure>
         </article>
       </div>
     </section>

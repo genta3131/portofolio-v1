@@ -1,50 +1,32 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function Motion() {
+  const boot = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const snippet = document.querySelector(".snippet pre");
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("typing");
-        observer.disconnect();
-      }
-    });
-    if (snippet) observer.observe(snippet);
-
-    const query = matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
-    const targets = document.querySelectorAll<HTMLElement>(".portrait, .panel, .button, .featured");
-    function reset() {
-      for (const el of targets) {
-        el.style.removeProperty("--dx");
-        el.style.removeProperty("--dy");
-      }
-      document.body.style.removeProperty("--spot");
-    }
-    function move(e: PointerEvent) {
-      if (!query.matches || e.pointerType === "touch") return;
-      const bounds = Array.from(targets, el => el.getBoundingClientRect());
-      document.body.style.setProperty("--spot", `${e.clientX}px ${e.clientY}px`);
-      targets.forEach((el, i) => {
-        const rect = bounds[i];
-        const x = (e.clientX - rect.left) / rect.width - .5;
-        const y = (e.clientY - rect.top) / rect.height - .5;
-        const inside = Math.abs(x) < .5 && Math.abs(y) < .5;
-        el.style.setProperty("--dx", String(inside ? x : 0));
-        el.style.setProperty("--dy", String(inside ? y : 0));
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.to(boot.current, { scaleX: 1, duration: .8, ease: "power2.out", onComplete() {
+        gsap.set(boot.current, { opacity: 0 });
+      }});
+      const flow = document.querySelector(".data-flow");
+      if (!flow) return;
+      const nodes = gsap.utils.toArray<HTMLElement>(".flow-node",flow);
+      const packet = gsap.timeline({
+        scrollTrigger: {
+          trigger: flow, start: "top 85%", end: "bottom 35%", scrub: .25,
+        },
       });
-    }
-    window.addEventListener("pointermove", move, { passive: true });
-    document.documentElement.addEventListener("pointerleave", reset);
-    query.addEventListener("change", reset);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("pointermove", move);
-      document.documentElement.removeEventListener("pointerleave", reset);
-      query.removeEventListener("change", reset);
-      reset();
-    };
+      packet.fromTo(".packet", { left: "0%" }, { left: "100%", duration: 1, ease: "none" });
+      nodes.forEach((node, i) => {
+        packet.to(node, { "--light": 1, duration: .1 }, i * .45);
+      });
+    });
+    return () => media.revert();
   }, []);
-  return null;
+  return <div className="boot" ref={boot} aria-hidden="true"/>;
 }

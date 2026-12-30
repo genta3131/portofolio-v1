@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     type: "profile",
     title: "Genta Abdi Fathir - Backend Developer",
     description:
-      "Backend developer Laravel/PHP, pembangun SimRisk. Jakarta, Indonesia.",
+      "Backend developer Laravel/PHP, kontributor SimRisk. Jakarta, Indonesia.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Genta Abdi Fathir - Backend Developer" }],
     locale: "id_ID",
   },
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Genta Abdi Fathir - Backend Developer",
     description:
-      "Backend developer Laravel/PHP, pembangun SimRisk. Jakarta, Indonesia.",
+      "Backend developer Laravel/PHP, kontributor SimRisk. Jakarta, Indonesia.",
     images: ["/og.png"],
   },
   robots: { index: true, follow: true },
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#091412",
+  themeColor: "#040d1c",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

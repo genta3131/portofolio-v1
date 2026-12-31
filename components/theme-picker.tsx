@@ -1,11 +1,12 @@
 "use client";
 
+import { Pixel } from "./pixels";
 import { useEffect } from "react";
 
 function syncThemeColor() {
   const light = document.documentElement.dataset.theme === "light";
   document.querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", light ? "#fafcf9" : "#091412");
+    ?.setAttribute("content", light ? "#faf5ec" : "#0b0a1d");
 }
 
 function applyTheme() {
@@ -20,8 +21,8 @@ function applyTheme() {
   }
 }
 
-function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
-  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+export function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
+  if (!document.startViewTransition || document.documentElement.dataset.still || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     applyTheme();
     return;
   }
@@ -43,16 +44,11 @@ export function ThemePicker() {
     <button type="button" className="theme-picker" onClick={toggleTheme}>
       <span className="sun">
         <span className="sr-only">Aktifkan mode terang</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
-        </svg>
+        <Pixel name="sun" size={23}/>
       </span>
       <span className="moon">
         <span className="sr-only">Aktifkan mode gelap</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
-        </svg>
+        <Pixel name="moon" size={23}/>
       </span>
     </button>
   );

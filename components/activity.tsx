@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { siGithub } from "simple-icons";
 import type { ActivityData } from "@/app/api/activity/github";
 import snapshot from "@/app/api/activity/snapshot.json";
+import styles from "./activity.module.css";
 
 const periods = { month: "30 hari", all: "Semua" };
 type Period = keyof typeof periods;
@@ -24,7 +25,7 @@ function calendar(data: Feed, period: Period) {
     const time = end - (length - 1 - index) * 86400000;
     const date = new Date(time).toISOString().slice(0, 10);
     const count = data.counts[date] ?? 0;
-    return { time, count, label: `${dateLabel.format(time)} · ${count} kontribusi` };
+    return { date, count, label: `${dateLabel.format(time)} · ${count} kontribusi` };
   });
   let streak = 0;
   let longest = 0;
@@ -34,15 +35,51 @@ function calendar(data: Feed, period: Period) {
     streak = day.count ? streak + 1 : 0;
     longest = Math.max(longest, streak);
   }
-  return { days, longest, total };
+  return {
+    days, longest, total,
+    range: `${dateLabel.format(Date.parse(days[0].date))} – ${dateLabel.format(end)}`,
+  };
 }
+
+// The roof shape follows the date. Only contributions turn on windows.
+const Building = memo(function Building({ date, count }: { date: string; count: number }) {
+  const index = Date.parse(date) / 86400000;
+  const floors = count ? Math.min(10, 5 + Math.ceil(count / 2)) : 3 + (index * 3) % 5;
+  const roof = 118 - floors * 8;
+  let off = "";
+  let on = "";
+  for (let i = 0; i < floors * 3; i++) {
+    // Stepping by 11 visits every position once for buildings of 3–10 floors.
+    const position = (index + 11 * i) % (floors * 3);
+    const x = 3 + position % 3 * 6;
+    const y = 113 - Math.floor(position / 3) * 8;
+    const window = `M${x} ${y}h4v4h-4Z`;
+    if (i < count) on += window;
+    else off += window;
+  }
+
+  return (
+    <svg viewBox="0 0 24 128" preserveAspectRatio="none" shapeRendering="crispEdges" aria-hidden="true">
+      <g transform={`translate(0 ${roof})`}>
+        <path fill="var(--wall)" d={`M1 0h21v${128 - roof}H1Z`} />
+        <path fill="var(--side)" d={`M20 0h3v${128 - roof}h-3Z`} />
+        <path fill="var(--wall)" d={["M4 0v-7h11v7", "M13 0v-5h7v5", "M8 0v-8h8v8", "M3 0v-4h6v4h3v-4h6v4"][index % 4]} />
+        {index % 3 === 0 && <path fill="var(--wall)" d="M6 0v-18h1v8h3v2H7v8Z" />}
+        <path fill="var(--rim)" d="M0 0h23v2H0Z" />
+      </g>
+      <path fill="var(--window)" d={off} />
+      {on && <path className={styles.lights} d={on} />}
+    </svg>
+  );
+});
 
 export function Activity() {
   const [feed, setFeed] = useState<Feed>({ ...snapshot, archived: true });
   const [period, setPeriod] = useState<Period>("month");
   const [selected, setSelected] = useState<number | null>(null);
   const grid = useRef<HTMLDivElement>(null);
-  const { days, longest, total } = useMemo(() => calendar(feed, period), [feed, period]);
+  const { days, longest, total, range } = useMemo(() => calendar(feed, period), [feed, period]);
+  const month = period === "month";
 
   useEffect(() => {
     const controller = new AbortController();
@@ -68,58 +105,84 @@ export function Activity() {
     if (grid.current) grid.current.scrollLeft = grid.current.scrollWidth;
   }, [period, feed.updatedAt]);
 
-  const range = dateLabel.format(days[0].time) + " – " + dateLabel.format(days.at(-1)!.time);
-  const focusDay = selected === null ? undefined : days[selected];
+  const offsets: Record<string, number> = month
+    ? { ArrowLeft: -1, ArrowRight: 1 }
+    : { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 };
 
   return (
-    <aside className="panel activity" aria-label="Aktivitas GitHub">
-      <a href="https://github.com/genta3131" className="label">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path fill="currentColor" d={siGithub.path} />
-        </svg>
-        GitHub / @genta3131 ↗
-      </a>
-      <div className="ranges" role="group" aria-label="Periode kontribusi">
-        {(Object.keys(periods) as Period[]).map(key => (
-          <button key={key} type="button" aria-pressed={period === key}
-            onClick={() => { setSelected(null); setPeriod(key); }}>
-            {periods[key]}
-          </button>
-        ))}
+    <section id="aktivitas" className={styles.section} aria-labelledby="github-title">
+      <div className="wrap">
+        <div className={styles.heading}>
+          <h2 id="github-title">Aktivitas GitHub</h2>
+          <a href="https://github.com/genta3131">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="currentColor" d={siGithub.path} />
+            </svg>
+            @genta3131 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p className={styles.caption}>
+          {month
+            ? "Satu gedung mewakili satu hari. Jendelanya menyala saat ada kontribusi."
+            : "Satu kotak mewakili satu hari. Semakin terang warnanya, semakin banyak kontribusinya."}
+          <span className={styles.hint}> Geser untuk melihat tanggal lain.</span>
+        </p>
+
+        <div className={styles.panel}>
+          <div className={styles.toolbar}>
+            <div role="group" aria-label="Periode kontribusi" className={styles.ranges}>
+              {(Object.keys(periods) as Period[]).map(key => (
+                <button key={key} type="button" aria-pressed={period === key}
+                  onClick={() => { setSelected(null); setPeriod(key); }}>
+                  {periods[key]}
+                </button>
+              ))}
+            </div>
+            <span className={styles.readout}>
+              {selected === null ? range : days[selected]?.label}
+            </span>
+          </div>
+
+          <div className={styles.sky}>
+            <div className={month ? styles.city : styles.heatmap} ref={grid}
+              role="group" aria-label={`Kontribusi harian ${range}. Gunakan tombol panah untuk pindah tanggal.`}
+              onMouseLeave={() => setSelected(null)} onBlur={() => setSelected(null)}>
+              {days.map((day, i) => (
+                <button type="button" key={day.date} aria-label={day.label} title={day.label}
+                  tabIndex={i === (selected ?? days.length - 1) ? 0 : -1}
+                  data-count={Math.min(day.count, 4)}
+                  data-selected={i === selected}
+                  style={i === 0 && !month ? { gridRowStart: new Date(day.date).getUTCDay() + 1 } : undefined}
+                  onMouseEnter={() => setSelected(i)} onFocus={() => setSelected(i)}
+                  onClick={() => setSelected(i)}
+                  onKeyDown={event => {
+                    const offset = offsets[event.key];
+                    if (!offset) return;
+                    event.preventDefault();
+                    const next = grid.current?.children[i + offset] as HTMLButtonElement | undefined;
+                    next?.focus();
+                  }}>
+                  {month && <>
+                    <Building date={day.date} count={day.count} />
+                    <span aria-hidden="true">{day.date.slice(-2)}</span>
+                  </>}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <dl className={styles.metrics} aria-live="polite">
+            <div><dt>Kontribusi</dt><dd>{total}</dd></div>
+            <div><dt>Commit</dt><dd>{feed.commits[period]}</dd></div>
+            <div><dt>Streak terpanjang</dt><dd>{longest} hari</dd></div>
+            <div><dt>Repo publik</dt><dd>{feed.repositories}</dd></div>
+          </dl>
+        </div>
+        <div className={styles.note}>
+          <span>{month ? "Hingga kontribusi terakhir" : "Sejak akun dibuat"}</span>
+          <span>{feed.archived ? "Arsip" : "Diperbarui"} · {stamp.format(Date.parse(feed.updatedAt))} WIB</span>
+        </div>
       </div>
-      <p aria-live="polite"><strong>{total} kontribusi</strong>
-        {period === "month" && total > 0 && <small>Hingga kontribusi terakhir</small>}
-      </p>
-      <div className="calendar" data-period={period} ref={grid}
-        role="group" aria-label={`Kontribusi harian ${range}. Gunakan tombol panah untuk pindah tanggal.`}
-        onMouseLeave={() => setSelected(null)} onBlur={() => setSelected(null)}>
-        {days.map((day, i) => (
-          <button type="button" key={day.time} aria-label={day.label} title={day.label}
-            tabIndex={i === (selected ?? days.length - 1) ? 0 : -1}
-            data-count={Math.min(day.count, 4)}
-            data-selected={i === selected}
-            style={i === 0 && period !== "month" ? { gridRowStart: new Date(day.time).getUTCDay() + 1 } : undefined}
-            onMouseEnter={() => setSelected(i)} onFocus={() => setSelected(i)}
-            onClick={() => setSelected(i)}
-            onKeyDown={e => {
-              const step = period === "month" ? 15 : 7;
-              const offsets: Record<string, number> = period === "month"
-                ? { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -step, ArrowDown: step }
-                : { ArrowLeft: -step, ArrowRight: step, ArrowUp: -1, ArrowDown: 1 };
-              if (!(e.key in offsets)) return;
-              e.preventDefault();
-              const next = grid.current?.children[i + offsets[e.key]] as HTMLButtonElement | undefined;
-              next?.focus();
-            }} />
-        ))}
-      </div>
-      <small className="day-label">{focusDay ? focusDay.label : range}</small>
-      <div className="metrics">
-        <span><b>{feed.commits[period]}</b>Commit</span>
-        <span><b>{longest} hari</b>Streak terpanjang</span>
-        <span><b>{feed.repositories}</b>Repo publik</span>
-      </div>
-      <small>{feed.archived ? "Arsip" : "Diperbarui"} · {stamp.format(Date.parse(feed.updatedAt))} WIB</small>
-    </aside>
+    </section>
   );
 }

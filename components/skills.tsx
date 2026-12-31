@@ -1,40 +1,48 @@
-import { Snippet } from "./snippet";
+"use client";
+
+import { useState } from "react";
 import {
   siFigma, siGit, siInertia, siLaravel, siMysql,
   siPhp, siReact, siTailwindcss, siTypescript, siVite,
 } from "simple-icons";
+import { Pixel } from "./pixels";
 
-const groups = [
-  { title: "Backend", icons: [siLaravel, siPhp, siMysql], note: "Laravel 12, PHP 8.2, Eloquent ORM dan hak akses dengan Spatie." },
-  { title: "Antarmuka", icons: [siReact, siTypescript, siInertia, siTailwindcss], note: "Komponen React yang terhubung ke Laravel melalui Inertia.js." },
-  { title: "Alat kerja", icons: [siGit, siVite, siFigma], note: "Kontrol versi, build aplikasi dan prototipe interaktif." },
-];
+const items = [
+  [siLaravel, "Backend", "Migrasi, relasi Eloquent, dan pemeriksaan hak akses untuk SimRisk."],
+  [siPhp, "Backend", "Logika pengajuan, persetujuan, dan penolakan mitigasi risiko."],
+  [siMysql, "Backend", "Skema basis data dan kueri laporan per unit kerja, kategori, dan tahun."],
+  [siReact, "Antarmuka", "Komponen formulir identifikasi risiko dan halaman pengelolaan pengguna."],
+  [siTypescript, "Antarmuka", "Tipe untuk data, properti komponen, dan interaksi pengguna."],
+  [siInertia, "Antarmuka", "Penghubung antara controller Laravel dan halaman React."],
+  [siTailwindcss, "Antarmuka", "Tata letak responsif untuk layar desktop dan ponsel."],
+  [siGit, "Alat kerja", "Riwayat perubahan kode dan kolaborasi melalui branch dan pull request."],
+  [siVite, "Alat kerja", "Server pengembangan dan bundling aset frontend untuk Laravel."],
+  [siFigma, "Desain", "Prototipe interaktif untuk menemukan kegiatan dan mendaftar sebagai relawan."],
+] as const;
 
 export function Skills() {
+  const [index, setIndex] = useState(0);
+  const [chosen, group, description] = items[index];
   return (
-    <section id="keahlian" className="wrap stack">
-      <div className="panel toolkit">
-        <h2 className="label">01 / Keahlian</h2>
-        <dl>
-          {groups.map(({ title, icons, note }) => (
-            <div key={title}>
-              <dt>{title}</dt>
-              <dd className="tools">
-                {icons.map(icon => (
-                  <span key={icon.slug}>
-                    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
-                      <path fill="currentColor" d={icon.path} />
-                    </svg>
-                    {icon.title}
-                  </span>
-                ))}
-              </dd>
-              <dd>{note}</dd>
-            </div>
-          ))}
-        </dl>
+    <div id="keahlian" className="inventory">
+      <div className="window-bar">
+        <h3><Pixel name="folder" size={21}/> Inventaris keahlian</h3>
+        <span aria-hidden="true">{String(index+1).padStart(2,"0")} / {items.length}</span>
       </div>
-      <Snippet />
-    </section>
+      <div className="slots" role="group" aria-label="Pilih teknologi">
+        {items.map(([icon], i) => (
+          <button type="button" key={icon.slug} title={icon.title} aria-label={icon.title}
+            aria-pressed={index === i} onClick={() => setIndex(i)}>
+            <svg viewBox="0 0 24 24" width="33" height="33" aria-hidden="true">
+              <path fill={`#${icon.hex}`} d={icon.path} />
+            </svg>
+          </button>
+        ))}
+      </div>
+      <div className="item-detail" aria-live="polite">
+        <strong>{chosen.title}</strong><span>{group}</span>
+        <p>{description}</p>
+      </div>
+    </div>
   );
 }

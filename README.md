@@ -1,16 +1,20 @@
-# Portofolio Genta Abdi Fathir
+# AFTER HOURS · Portofolio Genta Abdi Fathir
 
-Halaman profil Backend Developer berbahasa Indonesia dengan Next.js App Router, React dan Tailwind CSS.
+Halaman profil Backend Developer berbahasa Indonesia dengan Next.js App Router, React, dan Tailwind CSS. Ilustrasi kamar menghadap Jakarta saat siang dan malam. Font Pixelify Sans, Space Grotesk dan Geist dimuat dari paket lokal.
 
 Jalankan `npm ci` lalu `npm run dev`. Periksa dengan `npm run lint` dan `npm run build`.
 
-Konten ada di `components/`. Navigasi menggunakan #beranda, #keahlian, #karya, #pengalaman, #pendidikan dan #kontak. Tautan lama #tentang tetap mengarah ke profil.
+## Interaksi
 
-Simulasi risiko mengalikan kemungkinan dan dampak (1–5) dengan ambang 3, 9, dan 17 sesuai model IdentifyRisk di SimRisk. Studi kasus menautkan commit terkait. Foto, ilustrasi dengan data contoh, dan CV ada di `public/`.
-
-Font Geist Sans dan Geist Mono disediakan paket `geist`. Animasi mengikuti preferensi pengurangan gerakan perangkat.
+- `#beranda` menampilkan kamar. Klik lampu atau tombol tema untuk mengganti suasana. Monitor menuju proyek dan kucing merespons sentuhan. Tombol jeda menghentikan animasi. Halaman mengikuti preferensi pengurangan gerakan perangkat.
+- `components/room.tsx` mengatur paralaks dan gerak kamera saat menggulir. `components/weather.ts` menggambar cuaca dan kereta di kanvas berukuran 768 × 512. Kedua ilustrasi di `public/` berukuran 1536 × 1024 dengan posisi objek yang sama agar area klik tetap tepat.
+- `#tentang` berisi profil dan inventaris `#keahlian`. Pilih ikon teknologi untuk membaca penerapannya.
+- `#karya` memuat studi kasus SimRisk dan bukti commit. Simulasi mengalikan kemungkinan dan dampak (1–5) dengan ambang 3, 9, dan 17 sesuai model IdentifyRisk. Tab peta menampilkan data contoh. Ilustrasi platform relawan terpisah dari prototipe Figma yang dapat diminta lewat email.
+- `#pengalaman` dan `#pendidikan` menampilkan perjalanan dengan ilustrasi SVG. Telepon di `#kontak` membuka aplikasi email.
 
 ## Aktivitas GitHub
+
+Di `#aktivitas`, satu gedung mewakili satu hari. Jendela menyala sesuai kontribusi GitHub. Pilih gedung atau geser dengan tombol panah untuk melihat jumlah tepatnya. Mode Semua menampilkan peta kontribusi harian.
 
 Kartu menampilkan kontribusi dan commit yang dihitung GitHub untuk `genta3131` selama 30 hari hingga kontribusi terakhir (default) atau sejak akun dibuat hingga hari ini. Tanggal mengikuti UTC. Streak terpanjang menghitung hari berturut-turut dengan kontribusi dalam periode pilihan. Jumlah repo publik milik akun selalu mengikuti data terbaru yang tersedia.
 
